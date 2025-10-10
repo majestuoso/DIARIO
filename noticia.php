@@ -1,37 +1,28 @@
 <?php
+require_once('bd.php');
+require_once('libs/smarty-5.5.1/libs/Smarty.class.php');
 
+class Noticia {
+    public function show() {
+        $id = $_GET['id'] ?? null;
+        $noticia = null;
 
-require_once('db.php');
-$id = $_GET['id'] ?? null;
+        foreach ($GLOBALS['db'] as $item) {
+            if ($item['id'] == $id) {
+                $noticia = $item;
+                break;
+            }
+        }
 
-$noticia = null;
-foreach ($db as $item) {
-  if ($item['id'] == $id) {
-    $noticia = $item;
-    break;
-  }
+        if ($noticia) {
+            $smarty = new Smarty\Smarty();
+            $smarty->setTemplateDir('./templates')
+                   ->setCompileDir('./templates_c');
+
+            $smarty->assign('noticia', $noticia);
+            $smarty->display('noticia.tpl');
+        } else {
+            echo "Noticia no encontrada.";
+        }
+    }
 }
-
-include('templates/header.html');
-include('templates/header.php');
-
-
-if ($noticia):
-?>
-  <main class="container mt-5">
-    <div class="card">
-      <img src="<?= $noticia['imagen'] ?>" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title"><?= $noticia['titulo'] ?></h5>
-        <p class="card-text"><?= $noticia['contenido'] ?></p>
-        <a href="index.php" class="btn btn-secondary">Volver</a>
-      </div>
-    </div>
-  </main>
-<?php
-else:
-  echo "<main class='container mt-5'><p>Noticia no encontrada.</p></main>";
-endif;
-
-include('templates/footer.html');
-?>

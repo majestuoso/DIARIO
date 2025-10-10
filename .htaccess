@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /DIARIO/
+
+# ❌ No reescribir si la URL empieza con "assets/"
+RewriteCond %{REQUEST_URI} ^/DIARIO/assets/ [NC]
+RewriteRule ^ - [L]
+
+# ✅ Reescribir todo lo demás
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ rooter.php?action=$1 [QSA,L]
